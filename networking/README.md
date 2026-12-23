@@ -1,78 +1,54 @@
 # Networking
 
-Network design documentation for the homelab.
+Current network design for the lab. Last verified December 21, 2026.
 
 ---
 
-## Current state (April 2026)
+## Address plan
 
-| Attribute | Current value | Target |
+| Network | Purpose | Gateway | DHCP server |
+|---|---|---|---|
+| 192.168.0.0/24 | Household and IoT, on the edge router | Osiris, 192.168.0.1 | Osiris |
+| 172.16.1.0/24 | Lab infrastructure (VLAN 1) | Jesus, 172.16.1.1 | Jesus, .100–.199 |
+| 10.20.20.0/24 | VLAN 20, Desktops | Zeus, 10.20.20.1 | Zeus |
+| 10.30.30.0/24 | VLAN 30, Servers | Zeus, 10.30.30.1 | Zeus |
+
+Infrastructure uses `172.16.x`. Workloads use `10.x`.
+
+## Who does what
+
+| Device | Job |
+|---|---|
+| **Osiris**, TP-Link AX1500 | Customer edge: ISP uplink, household Wi-Fi |
+| **Jesus**, OPNsense 26.7 | Lab firewall, NAT and DNS |
+| **Zeus**, Cisco SG300-10 | Layer 3 switch: routes between VLANs, DHCP for VLANs 20 and 30 |
+
+## Routing
+
+| Device | Destination | Next hop |
 |---|---|---|
-| IP addressing | DHCP (dynamic) | Static assignments |
-| Segmentation | Flat network (no VLANs) | VLAN-segmented |
-| DNS | None (IP-only) | Internal CoreDNS |
-| Firewall | None (host OS firewalls only) | pfSense or host-based rules |
-| Switch type | Unmanaged | Managed (future) |
+| Jesus | default | Osiris, 192.168.0.1 |
+| Jesus | 10.20.20.0/24, 10.30.30.0/24 | Zeus, 172.16.1.2 |
+| Jesus | 10.0.0.0/8, 172.16.0.0/12 | Null (drops unused private ranges) |
+| Zeus | default | Jesus, 172.16.1.1 |
 
----
+## Settings that must not drift
 
-## Physical layout
+- Outbound NAT mode on Jesus is **Hybrid**. Automatic mode misses the VLANs routed
+  behind Zeus.
+- WAN is marked as the **upstream gateway**. The gateway pointing at Zeus is not.
+- DNS in both of Zeus's DHCP pools is `172.16.1.1`.
 
-```
-ISP
- └── Switch A (unmanaged, 192.168.x.x/24 — DHCP from ISP router)
-      ├── Win11 Desktop (VMware host)
-      └── Switch B (unmanaged, same subnet)
-           ├── Mac (admin client)
-           └── Bare Metal Proxmox node
-```
+After any change, run the
+[post-change checklist](../progress/HOW_TO_LOG_addition.md): raw IP first, then DNS.
 
-All nodes currently share a single flat subnet. No isolation between lab traffic and general LAN traffic.
+## Known gaps
 
----
+- No access lists between VLANs yet, so inter-VLAN traffic is unfiltered.
+- A game console still shares VLAN 1 with the infrastructure nodes.
+- WAN runs on a USB adapter that has already failed once.
+- VLAN 40 is unused and waiting to be removed.
 
-## Phase 1 — Static IPs (planned)
+## Change history
 
-Goal: deterministic addressing so nodes don't move on reboot.
-
-Planned schema (subject to finalization):
-
-| Node | Planned IP | Notes |
-|---|---|---|
-| Win11 / VMware Host | 192.168.x.10 | TBD based on existing subnet |
-| pve-vm-1 | 192.168.x.11 | |
-| pve-vm-2 | 192.168.x.12 | |
-| pve-vm-3 | 192.168.x.13 | |
-| Bare Metal PVE | 192.168.x.20 | |
-| Mac (admin) | 192.168.x.5 | |
-| rhel-vm | 192.168.x.30 | |
-
-*Actual subnet TBD — will be documented here once assigned.*
-
----
-
-## Phase 2 — VLAN segmentation (planned)
-
-Requires switch upgrade to managed hardware. Planned segments:
-
-| VLAN | ID | Purpose |
-|---|---|---|
-| Management | 10 | Proxmox UIs, SSH, admin access |
-| Lab workloads | 20 | VMs running active lab projects |
-| Services | 30 | Exposed services (reverse proxy, DNS, etc.) |
-| IoT / general | 40 | General LAN, non-lab traffic |
-
----
-
-## Phase 3 — Internal DNS (planned)
-
-Target: CoreDNS running inside lab, resolving `.lab` or `.internal` domain.
-
-Allows referring to nodes by name (`pve-vm-1.lab`) instead of IP.
-Prerequisite: static IPs must be assigned first (Phase 1).
-
----
-
-## Notes
-
-This is a living document. Entries will be updated as each networking phase is implemented.
+- [2026-12-21: management-plane migration](../changes/2026-12-21_management-plane-migration.md)
