@@ -21,6 +21,39 @@ Each entry covers:
 
 ---
 
+### December 2026 — Relocation, WAN outages, and the management-plane migration
+
+**What I did:**
+- Moved the lab and put a TP-Link AX1500 (Osiris) at the edge
+- Swapped the firewall's interface roles and upgraded OPNsense from 26.1 to 26.7
+- Moved all infrastructure nodes to 172.16.1.0/24. See
+  [`changes/2026-12-21_management-plane-migration.md`](../changes/2026-12-21_management-plane-migration.md)
+- Added null routes for unused private ranges and disabled a route to a VLAN that didn't exist
+
+**Why:**
+The move forced the edge to change anyway. Infrastructure and workloads needed to be
+easy to tell apart, and the lab needed its own failure domain behind the household router.
+
+**What broke / surprised me:**
+- [WAN flapped, then died, after the move](../incidents/2026-12-18_post-relocation-wan-outage-postmortem.md)
+- [The USB adapter detached and WAN never came back on its own](../incidents/2026-12-20_wan-usb-nic-detach-postmortem.md)
+- [A typo exposed a routing loop](../incidents/2026-12-21_static-route-loop-postmortem.md)
+- I renamed the hypervisor to `8.8.8.8` with one stray command
+
+**What I learned:**
+- Make before break: add the new address, move the dependencies, remove the old one last.
+- The longest prefix wins. Administrative distance only breaks ties.
+- A change isn't done until it's saved and survives a reboot.
+
+**Next:**
+Close the migration follow-ups, starting with key-only SSH.
+
+---
+
+*April–August 2026 entries: [`JOURNAL_backfill_apr-aug_2026.md`](JOURNAL_backfill_apr-aug_2026.md)*
+
+---
+
 ### April 2026 — Infrastructure baseline + GitHub portfolio setup
 
 **What I did:**
