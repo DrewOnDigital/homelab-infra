@@ -1,3 +1,17 @@
+# How to log work
+
+| What happened | Where it goes |
+|---|---|
+| A planned change | `changes/`, with the plan, rollback and verification |
+| Something broke | `incidents/`, as a postmortem |
+| The month in brief | [`JOURNAL.md`](JOURNAL.md), newest first |
+| Current state changed | The README in the matching folder |
+
+**Rules:** state what's proven and what's a theory, and note times as they happen. Never
+commit private keys, usernames or raw device configs.
+
+---
+
 ## Post-change verification (added 2026-08-12, after 3rd NAT/DNS-related regression)
 
 Any time you touch Jesus or Zeus configuration — firewall rules, NAT mode,
@@ -24,6 +38,7 @@ of on next use.
 **Known-good baseline reference (update if intentionally changed):**
 - Outbound NAT mode on Jesus: **Hybrid** (not Automatic — confirmed
   failure mode, see `incidents/2026-08-11_kazuya-vlan30-nat-regression-postmortem.md`)
-- Gateway priority: WAN_DHCP ranked above any LAN-side gateway alias
+- WAN_DHCP: marked as the upstream gateway (since December 20, 2026), and ranked above
+  any LAN-side gateway
 - `VLAN_Subnets` alias: must include every routed (non-directly-attached)
-  VLAN subnet, currently `10.30.30.0/24` at minimum
+  VLAN subnet, which means `10.20.20.0/24` and `10.30.30.0/24`

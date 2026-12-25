@@ -1,84 +1,53 @@
 # Architecture
 
-Documentation of the physical and virtual topology of the homelab.
+How the lab is put together, and why. Last reviewed December 25, 2026.
+
+For addresses and routes, see [`networking/`](../networking/README.md). For machine
+specs, see [`environments/`](../environments/README.md).
 
 ---
 
-## Physical topology
+## Layers
 
+```mermaid
+graph TD
+    EDGE["Edge<br/>Osiris: household router"] --> FW["Security boundary<br/>Jesus: OPNsense firewall"]
+    FW --> CORE["Core<br/>Zeus: Layer 3 switch"]
+    CORE --> COMPUTE["Compute<br/>Genesis: Proxmox VE"]
+    COMPUTE --> WORK["Workloads<br/>Windows Server, Ubuntu, Kali"]
 ```
-ISP
- └── Switch A (unmanaged)
-      ├── Switch B (unmanaged)
-      │    ├── Mac (admin client)
-      │    └── Bare Metal Proxmox VE node (Type 1)
-      │         └── Ubuntu 22.04 VMs
-      └── Win11 Desktop
-           └── VMware Workstation Pro (Type 2)
-                ├── Proxmox VE VM 1 (pve-vm-1)
-                │    └── Ubuntu 22.04 VMs
-                ├── Proxmox VE VM 2 (pve-vm-2)
-                │    └── Ubuntu 22.04 VMs
-                ├── Proxmox VE VM 3 (pve-vm-3)
-                │    └── Ubuntu 22.04 VMs
-                └── RHEL 9 VM (direct, no Proxmox layer)
-```
-
----
-
-## Virtualization layers
-
-| Layer | Technology | Type | Notes |
-|---|---|---|---|
-| Win11 Desktop | VMware Workstation Pro | Type 2 | Host for all nested VMs |
-| pve-vm-1/2/3 | Proxmox VE | Nested hypervisor | Primary SRE/DevOps workload platform |
-| Ubuntu 22.04 | Guest OS | VM | Primary workload OS for all lab projects |
-| RHEL 9 | Guest OS | VM (direct in VMware) | Enterprise / cert practice environment |
-| Bare metal PVE | Proxmox VE | Type 1 (Switch B node) | High-performance workloads, future K8s node |
-
----
 
 ## Design decisions
 
-### Why VMware Workstation + nested Proxmox instead of bare metal Proxmox everywhere?
+### Why put the lab behind its own firewall?
 
-The Win11 desktop is a shared machine — it needs to run normally for daily use.
-VMware Workstation lets me carve off resources for the lab without a dedicated server.
-Running Proxmox inside VMware requires enabling nested virtualization (Intel VT-x/AMD-V passthrough),
-which was deliberately set up to mirror how enterprise environments sometimes nest hypervisors for
-test/dev isolation. This is a real-world pattern, not just a homelab workaround.
+The household uses the edge router directly. If the lab breaks, nobody else loses
+internet. The cost is double NAT for the lab, which is fine because nothing in it is
+published to the internet.
 
-### Why three Proxmox VE instances instead of one?
+### Why does the switch route between VLANs instead of the firewall?
 
-Simulates a multi-node cluster environment. Allows me to practice:
-- Cross-node VM migration concepts
-- Cluster-level networking (future: Proxmox Cluster Manager)
-- Workload isolation between project categories (dev/staging/services)
+Server-to-desktop traffic stays on the switch and never crosses the firewall's single
+LAN link. The cost is that the firewall can't filter that traffic, so access lists on the
+switch are a planned security step.
 
-### Why unmanaged switches?
+### Why bare-metal Proxmox?
 
-Current state — no VLAN capability. This is a documented limitation, not an oversight.
-VLAN segmentation is on the networking roadmap (Phase 2). Documenting current constraints
-is part of honest infrastructure documentation.
+The first version of this lab nested Proxmox inside VMware on a shared Windows desktop.
+It was retired in mid-2026 in favor of one dedicated machine, which removed a layer of
+overhead and a dependency on a daily-use PC.
 
----
+### Why separate address ranges for infrastructure and workloads?
 
-## Current known limitations
+`172.16.x` is infrastructure and `10.x` is workloads, so a log line shows which kind of
+machine is talking. See the
+[migration record](../changes/2026-12-21_management-plane-migration.md).
 
-| Limitation | Impact | Planned fix |
+## Known limitations
+
+| Limitation | Impact | Direction |
 |---|---|---|
-| No static IPs | Nodes can change IP on reboot | Networking Phase 1 |
-| No VLAN segmentation | Flat network, no isolation | Networking Phase 2 |
-| Unmanaged switches | No VLAN tagging possible at switch level | Hardware upgrade (future) |
-| No internal DNS | Name resolution requires IP | Homelab Project 02 |
-| No centralized logging | No visibility across nodes | Homelab Project 04 |
-
----
-
-## Files in this folder
-
-| File | Contents |
-|---|---|
-| `README.md` | This file — topology and design decisions |
-
-*Diagrams will be added as the architecture evolves.*
+| One firewall, one switch, one hypervisor | Each is a single point of failure | Redundant pairs, long term |
+| USB adapter on the WAN path | It was the WAN link in both December 2026 outages | Router-on-a-stick, or new hardware |
+| No access lists between VLANs | East-west traffic is unfiltered | Access lists on the switch |
+| No central logging or monitoring | Troubleshooting is device by device | SNMP graphs first, then flow data |

@@ -135,11 +135,10 @@ homelab-infra/
 ├── changes/           ← Planned changes: plan, rollback, verification
 ├── incidents/         ← Unplanned outages: postmortems
 ├── networking/        ← Address plan, routing, known gaps
-├── architecture/      ← Early topology notes (April 2026)
-├── environments/      ← Early node inventory (April 2026)
-├── automation/        ← Scripts and utilities
-├── nodes/             ← Per-node configs and scripts
-└── progress/          ← Engineering journal and post-change checklist
+├── architecture/      ← Design decisions and known limitations
+├── environments/      ← Hardware, virtual machines, build standard
+├── nodes/             ← Archived files from a retired node
+└── progress/          ← Engineering journal and logging guide
 ```
 
 ---
@@ -175,4 +174,4 @@ Running notes on decisions made, things broken, things learned, and skills acqui
 
 ---
 
-*Last updated: December 2026 · DFW, TX*
+*Last updated: December 25, 2026 · DFW, TX*

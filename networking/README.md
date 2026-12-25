@@ -40,7 +40,7 @@ Infrastructure uses `172.16.x`. Workloads use `10.x`.
 - DNS in both of Zeus's DHCP pools is `172.16.1.1`.
 
 After any change, run the
-[post-change checklist](../progress/HOW_TO_LOG_addition.md): raw IP first, then DNS.
+[post-change checklist](../progress/HOW_TO_LOG.md): raw IP first, then DNS.
 
 ## Known gaps
 

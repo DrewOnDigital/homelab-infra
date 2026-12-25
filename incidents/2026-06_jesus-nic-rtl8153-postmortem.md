@@ -2,7 +2,7 @@
 
 **System:** Jesus (OPNsense firewall)
 **Component:** LAN-side USB-to-Ethernet adapter
-**Status:** Resolved — Belkin USB-C NIC confirmed stable in production
+**Status:** Reopened December 2026. See the [update](#update-december-2026)
 **Severity:** High (LAN-facing interface, affects all downstream VLANs)
 
 ---
@@ -72,6 +72,14 @@ No further link drops or instability observed since the swap.
   `environments/jesus.md` (or equivalent) as the confirmed-good reference, so
   future replacements start from a known-working baseline instead of re-doing
   this research from scratch.
+
+## Update: December 2026
+
+The Belkin adapter did not stay stable. After it moved to the WAN side, it was the WAN
+link in two outages: [December 18–19](2026-12-18_post-relocation-wan-outage-postmortem.md)
+(root cause not proven) and [December 20](2026-12-20_wan-usb-nic-detach-postmortem.md)
+(the adapter detached from USB). It uses the same Realtek RTL8153 family as the adapter it
+replaced. The plan is now to remove USB from the firewall's network path.
 
 ---
 *Backfilled postmortem — written after the fact from session history, dated to
