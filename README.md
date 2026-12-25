@@ -83,6 +83,8 @@ Full address plan, routing table and known gaps: [`networking/`](networking/READ
 
 **Changes**
 
+- **[Key-only SSH](changes/2026-12-25_key-only-ssh.md)** (Dec 2026):
+  turned off SSH passwords on the firewall and switch, then proved both refuse them.
 - **[Management-plane migration](changes/2026-12-21_management-plane-migration.md)** (Dec 2026):
   re-addressed the firewall, switch, hypervisor and admin client without rebuilding a workload.
 

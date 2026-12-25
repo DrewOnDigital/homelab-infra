@@ -115,7 +115,8 @@ name resolution, not routing.
 
 ## Follow-ups
 
-- [ ] Confirm key-only SSH on the firewall and the switch
+- [x] Confirm key-only SSH on the firewall and the switch
+      ([done December 25](2026-12-25_key-only-ssh.md))
 - [ ] Remove the workstation's leftover `192.168.1.3` address
 - [ ] Move the game console off VLAN 1, so 172.16.1.0/24 carries infrastructure only
 - [ ] Set time sync (SNTP) on the switch, whose clock was never set

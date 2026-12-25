@@ -29,6 +29,8 @@ Each entry covers:
 - Moved all infrastructure nodes to 172.16.1.0/24. See
   [`changes/2026-12-21_management-plane-migration.md`](../changes/2026-12-21_management-plane-migration.md)
 - Added null routes for unused private ranges and disabled a route to a VLAN that didn't exist
+- Turned off SSH passwords on the firewall and switch, so both need a key. See
+  [`changes/2026-12-25_key-only-ssh.md`](../changes/2026-12-25_key-only-ssh.md)
 
 **Why:**
 The move forced the edge to change anyway. Infrastructure and workloads needed to be
@@ -39,14 +41,16 @@ easy to tell apart, and the lab needed its own failure domain behind the househo
 - [The USB adapter detached and WAN never came back on its own](../incidents/2026-12-20_wan-usb-nic-detach-postmortem.md)
 - [A typo exposed a routing loop](../incidents/2026-12-21_static-route-loop-postmortem.md)
 - I renamed the hypervisor to `8.8.8.8` with one stray command
+- The switch kept asking for a password because I'd stored my SSH key under the wrong username
 
 **What I learned:**
 - Make before break: add the new address, move the dependencies, remove the old one last.
 - The longest prefix wins. Administrative distance only breaks ties.
 - A change isn't done until it's saved and survives a reboot.
+- SSH keys are matched per account, and the key's comment has no effect on login.
 
 **Next:**
-Close the migration follow-ups, starting with key-only SSH.
+Close the remaining migration follow-ups. Key-only SSH is done.
 
 ---
 
