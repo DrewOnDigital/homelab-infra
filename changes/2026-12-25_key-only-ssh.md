@@ -57,6 +57,7 @@ Zeus uses RSA because the SG300 doesn't support Ed25519.
 | Normal login authenticates with `publickey` | Pass | Pass |
 | Login with `PubkeyAuthentication=no` is refused: `Permission denied (publickey)` | Pass | Pass |
 | Web interface login still works | Pass | Pass |
+| SSH checks still pass after a reboot | Pass | Pass |
 
 The second check matters most. The first proves the key works. The second proves the
 password doesn't.
@@ -79,7 +80,7 @@ label and has no effect on login.
 
 ## Follow-ups
 
-- [ ] Confirm key-only login still holds after a reboot of each device
+- [x] Confirm key-only login still holds after a reboot of each device
 
 ## Related
 
