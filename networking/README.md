@@ -45,7 +45,6 @@ After any change, run the
 ## Known gaps
 
 - No access lists between VLANs yet, so inter-VLAN traffic is unfiltered.
-- A game console still shares VLAN 1 with the infrastructure nodes.
 - WAN runs on a USB adapter that has already failed once.
 
 ## Change history

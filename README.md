@@ -50,7 +50,6 @@ graph TD
     OSIRIS -->|"WAN"| JESUS["Jesus: OPNsense 26.7 firewall"]
     JESUS -->|"LAN 172.16.1.0/24"| ZEUS["Zeus: Cisco SG300-10<br/>L3 switch, inter-VLAN routing"]
     ZEUS -->|"GE8"| RA["Ra: MacBook, admin client"]
-    ZEUS -->|"GE7"| PS4["PS4"]
     ZEUS -->|"GE9: VLAN 20 + 30 tagged"| GENESIS["Genesis: Proxmox VE"]
     GENESIS --> KAZUYA["Kazuya: Windows Server 2025<br/>VLAN 30"]
     GENESIS --> ARMORKING["Armor-King: Ubuntu Server 26.04<br/>VLAN 30"]

@@ -118,6 +118,7 @@ name resolution, not routing.
 - [x] Confirm key-only SSH on the firewall and the switch
       ([done December 25](2026-12-25_key-only-ssh.md))
 - [x] Remove the workstation's leftover `192.168.1.3` address (done December 22)
+- [x] Move the game console off VLAN 1, so 172.16.1.0/24 carries infrastructure only (done December 25)
 - [x] Set time sync (SNTP) on the switch, whose clock was never set (done December 25)
 - [x] Retire VLAN 40 on the firewall and switch (IoT now lives on the edge router) - (done December 25)
 - [x] Use one internal domain across the firewall and hypervisor (done December 25)
