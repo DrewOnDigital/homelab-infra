@@ -119,9 +119,12 @@ name resolution, not routing.
       ([done December 25](2026-12-25_key-only-ssh.md))
 - [ ] Remove the workstation's leftover `192.168.1.3` address
 - [ ] Move the game console off VLAN 1, so 172.16.1.0/24 carries infrastructure only
-- [ ] Set time sync (SNTP) on the switch, whose clock was never set
-- [ ] Retire VLAN 40 on the firewall and switch (IoT now lives on the edge router)
-- [ ] Use one internal domain across the firewall and hypervisor
+- [x] Set time sync (SNTP) on the switch, whose clock was never set
+      (done December 25: it syncs from the firewall)
+- [x] Retire VLAN 40 on the firewall and switch (IoT now lives on the edge router)
+      (done December 25: VLAN, interfaces and alias entry removed)
+- [x] Use one internal domain across the firewall and hypervisor
+      (done December 25: both use `internal`)
 - [ ] Replace the USB WAN adapter ([why](../incidents/2026-12-20_wan-usb-nic-detach-postmortem.md))
 
 ## Related

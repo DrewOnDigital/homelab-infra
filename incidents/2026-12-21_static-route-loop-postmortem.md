@@ -74,7 +74,7 @@ they beat the `/8` and `/12`. Only unused addresses fall through to the null rou
 ## Follow-ups
 
 - [ ] Add a null route on the switch covering the VLAN ranges it owns
-- [ ] Remove leftover VLAN 40 configuration from both devices
+- [x] Remove leftover VLAN 40 configuration from both devices (December 25)
 
 ---
 *Written from session notes in December 2026.*

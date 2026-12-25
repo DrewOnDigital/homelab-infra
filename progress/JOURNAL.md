@@ -31,6 +31,7 @@ Each entry covers:
 - Added null routes for unused private ranges and disabled a route to a VLAN that didn't exist
 - Turned off SSH passwords on the firewall and switch, so both need a key. See
   [`changes/2026-12-25_key-only-ssh.md`](../changes/2026-12-25_key-only-ssh.md)
+- Closed three more migration follow-ups: switch time sync, one internal domain, and VLAN 40 removed
 
 **Why:**
 The move forced the edge to change anyway. Infrastructure and workloads needed to be
@@ -42,6 +43,7 @@ easy to tell apart, and the lab needed its own failure domain behind the househo
 - [A typo exposed a routing loop](../incidents/2026-12-21_static-route-loop-postmortem.md)
 - I renamed the hypervisor to `8.8.8.8` with one stray command
 - The switch kept asking for a password because I'd stored my SSH key under the wrong username
+- While retiring VLAN 40, I found the firewall and the switch both configured as `10.40.40.1`
 
 **What I learned:**
 - Make before break: add the new address, move the dependencies, remove the old one last.

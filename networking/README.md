@@ -1,6 +1,6 @@
 # Networking
 
-Current network design for the lab. Last verified December 21, 2026.
+Current network design for the lab. Last verified December 25, 2026.
 
 ---
 
@@ -20,7 +20,7 @@ Infrastructure uses `172.16.x`. Workloads use `10.x`.
 | Device | Job |
 |---|---|
 | **Osiris**, TP-Link AX1500 | Customer edge: ISP uplink, household Wi-Fi |
-| **Jesus**, OPNsense 26.7 | Lab firewall, NAT and DNS |
+| **Jesus**, OPNsense 26.7 | Lab firewall, NAT, DNS and time source (NTP) |
 | **Zeus**, Cisco SG300-10 | Layer 3 switch: routes between VLANs, DHCP for VLANs 20 and 30 |
 
 ## Routing
@@ -47,7 +47,6 @@ After any change, run the
 - No access lists between VLANs yet, so inter-VLAN traffic is unfiltered.
 - A game console still shares VLAN 1 with the infrastructure nodes.
 - WAN runs on a USB adapter that has already failed once.
-- VLAN 40 is unused and waiting to be removed.
 
 ## Change history
 
