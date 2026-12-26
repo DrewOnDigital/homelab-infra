@@ -21,7 +21,7 @@ Each entry covers:
 
 ---
 
-### December 2026 — Relocation, WAN outages, and the management-plane migration
+### December 2026 — Relocation, WAN outages, management-plane migration, time synchronization across homelab nodes 
 
 **What I did:**
 - Moved the lab and put a TP-Link AX1500 (Osiris) at the edge
@@ -32,10 +32,12 @@ Each entry covers:
 - Turned off SSH passwords on the firewall and switch, so both need a key. See
   [`changes/2026-12-25_key-only-ssh.md`](../changes/2026-12-25_key-only-ssh.md)
 - Closed three more migration follow-ups: switch time sync, one internal domain, and VLAN 40 removed
+- Changed time in Jesus so Genesis, Jesus, and Zeus now show timestamps in the America/Chicago CST time zone
 
 **Why:**
 The move forced the edge to change anyway. Infrastructure and workloads needed to be
 easy to tell apart, and the lab needed its own failure domain behind the household router.
+Time needed to be both synchronized and easy to read, relative to time zone. 
 
 **What broke / surprised me:**
 - [WAN flapped, then died, after the move](../incidents/2026-12-18_post-relocation-wan-outage-postmortem.md)
@@ -50,9 +52,10 @@ easy to tell apart, and the lab needed its own failure domain behind the househo
 - The longest prefix wins. Administrative distance only breaks ties.
 - A change isn't done until it's saved and survives a reboot.
 - SSH keys are matched per account, and the key's comment has no effect on login.
+- Time zone synchonization is both essential for log review and for the engineer to clearly read logs. 
 
 **Next:**
-Close the remaining migration follow-ups. Key-only SSH is done.
+Further implementation of networking concepts learned from N+ 10-009 studies and exam. 
 
 ---
 
