@@ -56,7 +56,7 @@ Time needed to be both synchronized and easy to read, relative to time zone.
 
 **Next:**
 Further implementation of networking concepts learned from N+ 10-009 studies and exam. 
-Pass N+ 10-009 on December 31, 2026.
+Passed N+ 10-009 on December 31, 2026.
 
 ---
 
