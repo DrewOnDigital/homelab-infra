@@ -119,8 +119,7 @@ Full address plan, routing table and known gaps: [`networking/`](networking/READ
 ---
 
 ## What's next
-
-- Finish Network+ certification
+ 
 - Close the [migration follow-ups](changes/2026-12-21_management-plane-migration.md#follow-ups)
 - Take the USB adapter out of the WAN path
 - Add access lists between VLANs
