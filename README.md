@@ -112,7 +112,7 @@ Full address plan, routing table and known gaps: [`networking/`](networking/READ
 | --- | --- | --- |
 | AZ-900 — Azure Fundamentals | ✅ Passed | December 2024 |
 | AWS CLF-C02 — Cloud Practitioner | ✅ Passed | March 2026 |
-| CompTIA Network+ | 🔄 In progress | — |
+| CompTIA Network+ | ✅ Passed  | December 2026 |
 | CompTIA Security+ | 🔄 In progress| — |
 | AWS SAA-C03 — Solutions Architect Associate | 📋 Queued | — |
 
