@@ -167,6 +167,7 @@ Running notes on decisions made, things broken, things learned, and skills acqui
 | Windows Server 2025 | Daily practice | Developing |
 | AWS — cloud fundamentals | CLF-C02 passed | Comfortable |
 | Azure — cloud fundamentals | AZ-900 passed | Comfortable |
+| Networking — network fundamentals | CompTIA N+ 10-009 passed | Comfortable |
 
 ---
 
