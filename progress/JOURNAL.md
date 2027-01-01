@@ -17,6 +17,36 @@ Each entry covers:
 
 ---
 
+## 2027
+
+---
+
+### January 2027 — My own scan exposed a routing hairpin
+
+**What I did:**
+- January 1: scanned the server VLAN with `nmap` from Genesis, then traced the switch alarm
+  that followed
+- Added static routes on Genesis and Ra, so traffic for VLANs 20 and 30 goes straight to Zeus
+- Rebooted both machines and confirmed the routes came back
+
+**Why:**
+Both machines were sending VLAN traffic to the firewall, which sent it straight back to the
+switch. The detour added a hop and put traffic on a link that didn't need it.
+
+**What broke / surprised me:**
+- [Zeus flagged a SYN attack on the firewall's port, not the port I was scanning from](../incidents/2027-01-01_nmap-routing-hairpin-postmortem.md)
+- Every port I scanned on both servers came back `filtered`, even with services listening
+
+**What I learned:**
+- An alarm names the port traffic arrived on, not the host that sent it.
+- Filtered means no answer. It doesn't say whether anything is listening.
+- Save the "before" output first. I have it for Ra, but not for Genesis.
+
+**Next:**
+Rescan slowly to test whether the scan caused the alarm, then plan access lists on Zeus.
+
+---
+
 ## 2026
 
 ---

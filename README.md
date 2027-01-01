@@ -36,7 +36,7 @@ rollback plan, verification results and an honest list of what's left.
 
 ---
 
-## Current state (as of December 2026)
+## Current state (as of January 2027)
 
 A firewalled, VLAN-segmented lab on real hardware, sitting behind its own edge router
 with a bare-metal hypervisor running the server workloads.
@@ -89,6 +89,8 @@ Full address plan, routing table and known gaps: [`networking/`](networking/READ
 
 **Incidents**
 
+- **[Routing hairpin found by my own scan](incidents/2027-01-01_nmap-routing-hairpin-postmortem.md)** (Jan 2027):
+  a switch alarm on the wrong port led to a detour through the firewall. Fixed with static routes.
 - **[Routing loop and private-range leak](incidents/2026-12-21_static-route-loop-postmortem.md)** (Dec 2026):
   a route to a VLAN that didn't exist bounced packets until TTL expired. Fixed with null routes.
 - **[WAN down after USB adapter detach](incidents/2026-12-20_wan-usb-nic-detach-postmortem.md)** (Dec 2026):
@@ -174,4 +176,4 @@ Running notes on decisions made, things broken, things learned, and skills acqui
 
 ---
 
-*Last updated: December 25, 2026 · DFW, TX*
+*Last updated: January 1, 2027 · DFW, TX*
